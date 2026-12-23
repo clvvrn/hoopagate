@@ -1,0 +1,17 @@
+.DS_Store
+.idea/
+.env
+*.test
+frontend/node_modules/
+backend/bin/
+backend/internal/web/dist/
+backend/tests/report.txt
+.local/
+.venv/
+.vscode/
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+__pycache__/

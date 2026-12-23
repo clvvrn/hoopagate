@@ -1,0 +1,19 @@
+{
+    "from": {
+        "label": "Shop",
+        "where": {
+            "name": "ЛПЦ"
+        }
+    },
+    "follow": {
+        "edge": "INCLUDES",
+        "direction": "outgoing",
+        "max_hops": 3
+    },
+    "target": {
+        "label": "WorkCenter"
+    },
+    "return": [
+        "target.properties"
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "from": {
+        "label": "MaterialLot",
+        "where": {
+            "num": "Р-60311-1"
+        }
+    },
+    "steps": [
+        {
+            "follow": {
+                "edge": "MATERIAL",
+                "direction": "incoming",
+                "max_hops": 1
+            },
+            "target": {
+                "label": "SegmentResponse"
+            }
+        },
+        {
+            "follow": {
+                "edge": "MATERIAL",
+                "direction": "outgoing",
+                "max_hops": 1
+            },
+            "target": {
+                "label": "MaterialLot"
+            }
+        }
+    ],
+    "return": [
+        "steps[1].target.properties"
+    ]
+}

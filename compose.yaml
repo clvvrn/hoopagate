@@ -1,0 +1,31 @@
+name: hoopagate
+
+services:
+    age:
+        container_name: hoopagate-age
+        image: apache/age:release_PG18_1.8.0
+        environment:
+            POSTGRES_PASSWORD: postgres
+        ports:
+            - "127.0.0.1:5455:5432"
+        volumes:
+            - ./sql:/docker-entrypoint-initdb.d:ro
+        healthcheck:
+            test: [ "CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres" ]
+            interval: 2s
+            retries: 30
+
+    api:
+        container_name: hoopagate-api
+        profiles: [ api ]
+        build: .
+        environment:
+            HOOPAGATE_DATABASE_URL: postgresql://postgres:postgres@age:5432/postgres
+        volumes:
+            - ./backend/domains:/domains:ro
+            - ./backend/examples:/examples:ro
+        ports:
+            - "127.0.0.1:8000:8000"
+        depends_on:
+            age:
+                condition: service_healthy

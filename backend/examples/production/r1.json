@@ -1,0 +1,32 @@
+{
+    "from": {
+        "label": "MaterialDefinition",
+        "where": {
+            "code": {
+                "in": ["COIL-09G2S", "COIL-08PS"]
+            }
+        }
+    },
+    "follow": {
+        "edge": "INSTANCE_OF",
+        "direction": "incoming",
+        "max_hops": 1
+    },
+    "target": {
+        "label": "MaterialLot",
+        "where": {
+            "valid_from": {
+                "gte": "2026-10-01T13:05",
+                "lt": "2026-10-01T13:25"
+            }
+        }
+    },
+    "return": [
+        "target.properties"
+    ],
+    "order_by": [
+        {
+            "field": "target.valid_from"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "from": {
+        "label": "Heat",
+        "where": {
+            "num": "П-1157"
+        }
+    },
+    "follow": {
+        "edge": "SOURCE_OF",
+        "direction": "outgoing",
+        "max_hops": 3
+    },
+    "target": {
+        "label": "Coil",
+        "where": {
+            "quality": "брак"
+        }
+    },
+    "return": [
+        "target.properties",
+        "path"
+    ]
+}

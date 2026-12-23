@@ -1,0 +1,20 @@
+{
+    "from": {
+        "label": "Coil",
+        "where": {
+            "quality": "брак"
+        }
+    },
+    "follow": {
+        "edge": "PROCESSED_AT",
+        "direction": "outgoing",
+        "max_hops": 1
+    },
+    "target": {
+        "label": "WorkCenter"
+    },
+    "return": [
+        "edge.properties",
+        "target.properties"
+    ]
+}

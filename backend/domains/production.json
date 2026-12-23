@@ -1,0 +1,212 @@
+{
+    "graph": "production",
+    "description": "ISA-95: оборудование, сегменты процесса, материалы",
+    "max_hops": 8,
+    "vertices": {
+        "Equipment": {
+            "id": "code",
+            "title": "Оборудование",
+            "pos": [1, 2],
+            "titles": {
+                "code": "Код",
+                "name": "Название",
+                "level": "Уровень",
+                "valid_from": "Действует с"
+            },
+            "properties": {
+                "code": "string",
+                "name": "string",
+                "level": "string",
+                "valid_from": "datetime"
+            }
+        },
+        "MaterialClass": {
+            "id": "code",
+            "title": "Класс материала",
+            "pos": [2, 0],
+            "titles": {
+                "code": "Код",
+                "name": "Название",
+                "valid_from": "Действует с"
+            },
+            "properties": {
+                "code": "string",
+                "name": "string",
+                "valid_from": "datetime"
+            }
+        },
+        "MaterialDefinition": {
+            "id": "code",
+            "title": "Описание материала",
+            "pos": [1, 0],
+            "titles": {
+                "code": "Код",
+                "name": "Название",
+                "grade": "Марка",
+                "c_max": "Углерод, не более, %",
+                "thickness": "Толщина, мм",
+                "tol": "Допуск, мм",
+                "valid_from": "Действует с"
+            },
+            "properties": {
+                "code": "string",
+                "name": "string",
+                "grade": "string",
+                "c_max": "number",
+                "thickness": "number",
+                "tol": "number",
+                "valid_from": "datetime"
+            }
+        },
+        "MaterialLot": {
+            "id": "num",
+            "title": "Партия материала",
+            "pos": [0, 0],
+            "titles": {
+                "num": "Номер",
+                "qty": "Количество",
+                "uom": "Единица",
+                "status": "Статус",
+                "c": "Углерод, %",
+                "thickness": "Толщина, мм",
+                "valid_from": "Время"
+            },
+            "properties": {
+                "num": "string",
+                "qty": "number",
+                "uom": "string",
+                "status": "string",
+                "c": "number",
+                "thickness": "number",
+                "valid_from": "datetime"
+            }
+        },
+        "ProcessSegment": {
+            "id": "code",
+            "title": "Операция по норме",
+            "pos": [2, 1],
+            "titles": {
+                "code": "Код",
+                "name": "Название",
+                "norm_minutes": "Норма, мин",
+                "valid_from": "Действует с"
+            },
+            "properties": {
+                "code": "string",
+                "name": "string",
+                "norm_minutes": "number",
+                "valid_from": "datetime"
+            }
+        },
+        "SegmentResponse": {
+            "id": "id",
+            "title": "Операция",
+            "pos": [0, 1],
+            "titles": {
+                "id": "Номер",
+                "plan_start": "План: начало",
+                "plan_end": "План: конец",
+                "start_time": "Факт: начало",
+                "end_time": "Факт: конец"
+            },
+            "properties": {
+                "id": "string",
+                "plan_start": "datetime",
+                "plan_end": "datetime",
+                "start_time": "datetime",
+                "end_time": "datetime"
+            }
+        }
+    },
+    "edges": {
+        "CONTAINS": {
+            "title": "Состав оборудования",
+            "outgoing": "что содержит",
+            "incoming": "где содержится",
+            "connects": [
+                [
+                    "Equipment",
+                    "Equipment"
+                ]
+            ]
+        },
+        "MEMBER_OF": {
+            "title": "Класс материала",
+            "outgoing": "к какому классу относится",
+            "incoming": "что входит в класс",
+            "connects": [
+                [
+                    "MaterialDefinition",
+                    "MaterialClass"
+                ]
+            ]
+        },
+        "INSTANCE_OF": {
+            "title": "Экземпляр",
+            "outgoing": "чей это экземпляр",
+            "incoming": "какие есть экземпляры",
+            "connects": [
+                [
+                    "MaterialLot",
+                    "MaterialDefinition"
+                ],
+                [
+                    "SegmentResponse",
+                    "ProcessSegment"
+                ]
+            ]
+        },
+        "NEXT": {
+            "title": "Порядок операций",
+            "outgoing": "что следует дальше",
+            "incoming": "что было раньше",
+            "connects": [
+                [
+                    "ProcessSegment",
+                    "ProcessSegment"
+                ]
+            ]
+        },
+        "MATERIAL": {
+            "title": "Поток материала",
+            "outgoing": "вперёд по потоку материала",
+            "incoming": "назад по потоку материала",
+            "properties": {
+                "qty": "number"
+            },
+            "connects": [
+                [
+                    "MaterialClass",
+                    "ProcessSegment"
+                ],
+                [
+                    "MaterialLot",
+                    "SegmentResponse"
+                ],
+                [
+                    "ProcessSegment",
+                    "MaterialClass"
+                ],
+                [
+                    "SegmentResponse",
+                    "MaterialLot"
+                ]
+            ]
+        },
+        "EQUIPMENT": {
+            "title": "Оборудование операции",
+            "outgoing": "на каком оборудовании",
+            "incoming": "что выполнялось здесь",
+            "connects": [
+                [
+                    "ProcessSegment",
+                    "Equipment"
+                ],
+                [
+                    "SegmentResponse",
+                    "Equipment"
+                ]
+            ]
+        }
+    }
+}

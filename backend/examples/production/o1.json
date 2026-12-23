@@ -1,0 +1,25 @@
+{
+    "from": {
+        "label": "MaterialLot",
+        "where": {
+            "num": "Р-60312"
+        }
+    },
+    "follow": {
+        "edge": "MATERIAL",
+        "direction": "incoming",
+        "max_hops": 5
+    },
+    "target": {
+        "label": "MaterialLot"
+    },
+    "return": [
+        "target.properties",
+        "path"
+    ],
+    "order_by": [
+        {
+            "field": "path.length"
+        }
+    ]
+}

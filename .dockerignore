@@ -1,0 +1,13 @@
+.*
+**/.env*
+**/.DS_Store
+**/*.log
+**/*.pem
+**/*.key
+Makefile
+*.md
+sql/
+frontend/node_modules/
+backend/bin/
+backend/tests/
+backend/internal/web/dist/

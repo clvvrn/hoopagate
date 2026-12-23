@@ -1,0 +1,34 @@
+{
+    "from": {
+        "label": "MaterialLot",
+        "where": {
+            "num": "П-1157"
+        }
+    },
+    "steps": [
+        {
+            "follow": {
+                "edge": "MATERIAL",
+                "direction": "incoming",
+                "max_hops": 1
+            },
+            "target": {
+                "label": "SegmentResponse"
+            }
+        },
+        {
+            "follow": {
+                "edge": "EQUIPMENT",
+                "direction": "outgoing",
+                "max_hops": 1
+            },
+            "target": {
+                "label": "Equipment"
+            }
+        }
+    ],
+    "return": [
+        "steps[0].edge.properties",
+        "steps[1].target.properties"
+    ]
+}

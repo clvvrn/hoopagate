@@ -1,0 +1,34 @@
+{
+    "from": {
+        "label": "Equipment",
+        "where": {
+            "code": "DC-2"
+        }
+    },
+    "steps": [
+        {
+            "follow": {
+                "edge": "EQUIPMENT",
+                "direction": "incoming",
+                "max_hops": 1
+            },
+            "target": {
+                "label": "SegmentResponse"
+            }
+        },
+        {
+            "follow": {
+                "edge": "MATERIAL",
+                "direction": "incoming",
+                "max_hops": 3
+            },
+            "target": {
+                "label": "MaterialLot"
+            }
+        }
+    ],
+    "return": [
+        "steps[0].target.properties",
+        "steps[1].target.properties"
+    ]
+}

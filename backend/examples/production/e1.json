@@ -1,0 +1,22 @@
+{
+    "from": {
+        "label": "Equipment",
+        "where": {
+            "name": "ККЦ"
+        }
+    },
+    "follow": {
+        "edge": "CONTAINS",
+        "direction": "outgoing",
+        "max_hops": 1
+    },
+    "target": {
+        "label": "Equipment",
+        "where": {
+            "level": "WorkCenter"
+        }
+    },
+    "return": [
+        "target.properties"
+    ]
+}

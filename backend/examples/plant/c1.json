@@ -1,0 +1,34 @@
+{
+    "from": {
+        "label": "Coil",
+        "where": {
+            "quality": "брак"
+        }
+    },
+    "steps": [
+        {
+            "follow": {
+                "edge": "SOURCE_OF",
+                "direction": "incoming",
+                "max_hops": 3
+            },
+            "target": {
+                "label": "Heat"
+            }
+        },
+        {
+            "follow": {
+                "edge": "PROCESSED_AT",
+                "direction": "outgoing",
+                "max_hops": 1
+            },
+            "target": {
+                "label": "WorkCenter"
+            }
+        }
+    ],
+    "return": [
+        "steps[0].target.properties",
+        "steps[1].target.properties"
+    ]
+}

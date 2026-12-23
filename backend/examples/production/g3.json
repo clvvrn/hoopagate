@@ -1,0 +1,20 @@
+{
+    "from": {
+        "label": "MaterialLot",
+        "where": {
+            "num": "П-1157"
+        }
+    },
+    "follow": {
+        "edge": "MATERIAL",
+        "direction": "outgoing",
+        "max_hops": 5
+    },
+    "target": {
+        "label": "MaterialLot"
+    },
+    "return": [
+        "target.properties",
+        "path"
+    ]
+}

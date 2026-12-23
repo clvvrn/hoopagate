@@ -1,0 +1,173 @@
+{
+    "graph": "plant",
+    "description": "Демо: цех, участок, агрегат, центр обработки и генеалогия плавка, заготовка, лист, рулон",
+    "max_hops": 3,
+    "vertices": {
+        "Shop": {
+            "id": "name",
+            "title": "Цех",
+            "pos": [0, 2],
+            "titles": {
+                "name": "Название"
+            },
+            "properties": {
+                "name": "string"
+            }
+        },
+        "Section": {
+            "id": "name",
+            "title": "Участок",
+            "pos": [1, 2],
+            "titles": {
+                "name": "Название"
+            },
+            "properties": {
+                "name": "string"
+            }
+        },
+        "Unit": {
+            "id": "name",
+            "title": "Агрегат",
+            "pos": [2, 2],
+            "titles": {
+                "name": "Название"
+            },
+            "properties": {
+                "name": "string"
+            }
+        },
+        "WorkCenter": {
+            "id": "name",
+            "title": "Центр обработки",
+            "pos": [3, 1],
+            "titles": {
+                "name": "Название"
+            },
+            "properties": {
+                "name": "string"
+            }
+        },
+        "Heat": {
+            "id": "num",
+            "title": "Плавка",
+            "pos": [0, 0],
+            "titles": {
+                "num": "Номер",
+                "grade": "Марка стали"
+            },
+            "properties": {
+                "num": "string",
+                "grade": "string"
+            }
+        },
+        "Billet": {
+            "id": "num",
+            "title": "Заготовка",
+            "pos": [1, 0],
+            "titles": {
+                "num": "Номер",
+                "weight_t": "Масса, т"
+            },
+            "properties": {
+                "num": "string",
+                "weight_t": "number"
+            }
+        },
+        "Sheet": {
+            "id": "num",
+            "title": "Лист",
+            "pos": [2, 0],
+            "titles": {
+                "num": "Номер",
+                "thickness_mm": "Толщина, мм"
+            },
+            "properties": {
+                "num": "string",
+                "thickness_mm": "number"
+            }
+        },
+        "Coil": {
+            "id": "num",
+            "title": "Рулон",
+            "pos": [3, 0],
+            "titles": {
+                "num": "Номер",
+                "weight_t": "Масса, т",
+                "quality": "Качество"
+            },
+            "properties": {
+                "num": "string",
+                "weight_t": "number",
+                "quality": "string"
+            }
+        }
+    },
+    "edges": {
+        "INCLUDES": {
+            "title": "Входит в состав",
+            "outgoing": "что входит в состав",
+            "incoming": "в состав чего входит",
+            "connects": [
+                [
+                    "Shop",
+                    "Section"
+                ],
+                [
+                    "Section",
+                    "Unit"
+                ],
+                [
+                    "Unit",
+                    "WorkCenter"
+                ]
+            ]
+        },
+        "SOURCE_OF": {
+            "title": "Генеалогия",
+            "outgoing": "во что переработано",
+            "incoming": "из чего получено",
+            "connects": [
+                [
+                    "Heat",
+                    "Billet"
+                ],
+                [
+                    "Billet",
+                    "Sheet"
+                ],
+                [
+                    "Sheet",
+                    "Coil"
+                ]
+            ]
+        },
+        "PROCESSED_AT": {
+            "title": "Обработка",
+            "outgoing": "где обработано",
+            "incoming": "что обработано здесь",
+            "properties": {
+                "start_time": "datetime",
+                "end_time": "datetime",
+                "temp_c": "number"
+            },
+            "connects": [
+                [
+                    "Heat",
+                    "WorkCenter"
+                ],
+                [
+                    "Billet",
+                    "WorkCenter"
+                ],
+                [
+                    "Sheet",
+                    "WorkCenter"
+                ],
+                [
+                    "Coil",
+                    "WorkCenter"
+                ]
+            ]
+        }
+    }
+}
